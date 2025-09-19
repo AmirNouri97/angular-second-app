@@ -1,15 +1,26 @@
 import { Component } from '@angular/core';
 import { HeaderComponent } from './header/header.component';
 import { UserInputComponent } from './user-input/user-input.component';
-import { InvestmentInput } from './investment-input.model';
+import { InvestmentInput, ResultsData } from './investment-input.model';
+import { InvestmentResultsComponent } from './investment-results/investment-results.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   templateUrl: './app.component.html',
-  imports:[HeaderComponent,UserInputComponent]
+  imports:[HeaderComponent,UserInputComponent,InvestmentResultsComponent],
 })
 export class AppComponent {
+
+  // resultsData ?: {
+  //     year: number,
+  //     interest: number,
+  //     valueEndOfYear: number,
+  //     annualInvestment: number,
+  //     totalInterest: number,
+  //     totalAmountInvested:number,
+  //   }[]
+  resultsData ?: ResultsData[]
   
   // onCalculateInvestmentResults(data:{initialInvestment:number,duration:number,expectedReturn:number,annualInvestment:number}) {
   onCalculateInvestmentResults(data:InvestmentInput) {
@@ -33,7 +44,7 @@ export class AppComponent {
     });
   }
 console.log(annualData);
-
+    this.resultsData = annualData
   return annualData;
 }
 
