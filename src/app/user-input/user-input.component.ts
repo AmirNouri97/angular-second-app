@@ -1,12 +1,29 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-user-input',
   standalone: true,
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './user-input.component.html',
   styleUrl: './user-input.component.css'
 })
 export class UserInputComponent {
+
+  // @Input({required:true}) initialInvestment!:string;
+  // @Input({required:true}) annualInvestment!:string;
+  // @Input({required:true}) expectedReturn!:string;
+  // @Input({required:true}) duration!:string;
+
+  enteredInitialInvestment = "0"
+  enteredAnnualInvestment = "0"
+  enteredExpectedReturn = "5"
+  enteredDuration = "10"
+
+  onSubmit(){
+    console.log('submitted!');
+    console.log(typeof this.enteredInitialInvestment,this.enteredAnnualInvestment,this.enteredExpectedReturn,this.enteredDuration);
+    
+  }
 
 }
